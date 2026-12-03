@@ -28,17 +28,6 @@ Běží čistě v prohlížeči bez jakýchkoli externích závislostí nebo nut
 | 7 | Křížová palba | `OCT ↔ HEX` (12–255) | 8 |
 | 8 | Mistr bajtů | Mix všech soustav (16–255) | 10 |
 
-## Spuštění
-
-### Přímo v prohlížeči
-1. Naklonuj nebo stáhni repozitář.
-2. Otevři soubor `index.html` v libovolném moderním prohlížeči.
-
-### Přes lokální HTTP server (volitelné)
-```bash
-python -m http.server 8000
-```
-Poté otevři `http://localhost:8000` v prohlížeči.
 
 ## Struktura projektu
 
