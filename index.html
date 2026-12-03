@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Převádění</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="logic.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">0x</div>
+        <h1 class="brand-title">Převádění</h1>
+      </div>
+
+      <nav class="main-nav" aria-label="Hlavní navigace">
+        <button class="nav-btn active" data-view="campaign" type="button">Lekce</button>
+        <button class="nav-btn" data-view="arcade" type="button">Procvičování</button>
+        <button class="nav-btn" data-view="lab" type="button">Laboratoř &amp; Tahák</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <main class="main-content">
+      <!-- VIEW: LEKCE -->
+      <section id="view-campaign" class="view active" aria-labelledby="campaign-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="campaign-heading">Lekce: Číselné soustavy</h2>
+            <p class="muted">Postupuj od základů dvojkové soustavy až po kombinované převody. Každá úloha ti ukáže slovní postup.</p>
+          </div>
+          <div class="campaign-progress-box">
+            <div class="progress-meta">
+              <span id="campaign-unlocked-summary">Splněno: 0 / 8 lekcí</span>
+            </div>
+            <div class="progress-track">
+              <div id="campaign-progress-fill" class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="campaign-grid" class="campaign-grid"></div>
+      </section>
+
+      <!-- VIEW: PROCVIČOVÁNÍ -->
+      <section id="view-arcade" class="view" aria-labelledby="arcade-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="arcade-heading">Volné procvičování</h2>
+            <p class="muted">Procvičuj převody vlastním tempem, bez skóre a bez hodnocení — u každé úlohy máš k dispozici slovní postup.</p>
+          </div>
+          <div class="arcade-records">
+            <div class="record-chip">
+              <span>Celkem procvičeno</span>
+              <strong id="arcade-total-solved">0 úloh</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="arcade-setup-grid">
+          <div class="panel">
+            <h3>1. Vyber úroveň</h3>
+            <div id="arcade-presets" class="preset-list"></div>
+          </div>
+
+          <div class="panel">
+            <h3>2. Filtr převodů (volitelné)</h3>
+            <div class="option-block">
+              <div class="option-header">
+                <strong>Vlastní kombinace soustav</strong>
+                <button id="arcade-filter-reset" class="text-btn" type="button">Podle úrovně</button>
+              </div>
+              <p class="muted small">Chceš procvičovat jen konkrétní směry? Vyber si vlastní kombinace:</p>
+              <div id="arcade-pair-chips" class="pair-chips"></div>
+            </div>
+
+            <div class="arcade-launch-bar">
+              <button id="start-arcade-btn" class="btn btn-primary btn-lg" type="button">
+                Spustit procvičování ▶
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: PROCVIČOVACÍ PLOCHA -->
+      <section id="view-game" class="view" aria-label="Procvičování">
+        <div class="game-hud">
+          <button id="game-exit-btn" class="btn btn-ghost btn-sm" type="button">← Zpět</button>
+
+          <div class="hud-title-group">
+            <span id="hud-mode-badge" class="mode-badge">LEKCE</span>
+            <strong id="hud-title">První bity</strong>
+          </div>
+
+          <div class="hud-metrics">
+            <div id="hud-progress-box" class="hud-metric">
+              <span class="hud-label" id="hud-progress-label">Úloha</span>
+              <strong id="hud-progress-value">1 / 8</strong>
+            </div>
+            <div class="hud-metric">
+              <span class="hud-label">Správně</span>
+              <strong id="hud-correct-value">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div id="campaign-tip-banner" class="tip-banner hidden">
+          <span class="tip-icon">💡</span>
+          <span id="campaign-tip-text"></span>
+        </div>
+
+        <div class="arena-card">
+          <div class="conversion-badges">
+            <div id="from-base-badge" class="base-pill base-bin">BIN (2)</div>
+            <span class="arrow-icon" aria-hidden="true">───▶</span>
+            <div id="to-base-badge" class="base-pill base-dec">DEC (10)</div>
+          </div>
+
+          <div class="prompt-area">
+            <p class="prompt-caption" id="prompt-caption">Převeď z dvojkové (2) do desítkové (10) soustavy:</p>
+            <div id="prompt-value" class="prompt-number" aria-live="polite">1010</div>
+          </div>
+
+          <details id="method-guide-box" class="method-guide" open>
+            <summary id="method-guide-title">Jak na to: Slovní postup krok za krokem</summary>
+            <ol id="method-guide-steps" class="method-guide-steps"></ol>
+          </details>
+
+          <form id="answer-form" class="answer-form" autocomplete="off">
+            <div class="input-row">
+              <input
+                id="answer-input"
+                class="answer-input"
+                type="text"
+                inputmode="text"
+                spellcheck="false"
+                placeholder="Zadej výsledek..."
+                aria-label="Odpověď"
+              >
+              <button id="hint-btn" class="btn btn-secondary" type="button" title="Konkrétní nápověda k tomuto číslu (klávesa H)">
+                💡 Nápověda k číslu
+              </button>
+              <button id="submit-btn" class="btn btn-primary" type="submit">
+                Ověřit ↵
+              </button>
+            </div>
+            <p id="input-error" class="input-error hidden" role="alert"></p>
+          </form>
+
+          <div id="keypad" class="keypad" aria-label="Virtuální klávesnice pro vybranou soustavu"></div>
+
+          <div id="hint-box" class="hint-box hidden" aria-live="polite">
+            <div class="hint-title" id="hint-title">Nápověda</div>
+            <p id="hint-text"></p>
+            <code id="hint-detail" class="hint-detail"></code>
+          </div>
+
+          <div id="feedback-box" class="feedback-box hidden" aria-live="polite">
+            <div class="feedback-header">
+              <strong id="feedback-status">Správně!</strong>
+            </div>
+            <p id="feedback-answer-line" class="feedback-answer-line"></p>
+            <div id="feedback-explanation" class="feedback-explanation"></div>
+            <div class="feedback-actions">
+              <button id="next-question-btn" class="btn btn-primary" type="button">
+                Další úloha ↵
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: PŘEHLED LEKCE -->
+      <section id="view-summary" class="view" aria-labelledby="summary-title">
+        <div class="summary-card">
+          <h2 id="summary-title">Lekce dokončena!</h2>
+          <p id="summary-subtitle" class="muted"></p>
+
+          <div class="summary-stats summary-stats-3">
+            <div class="summary-stat">
+              <span>Správně</span>
+              <strong id="summary-correct">0 / 0</strong>
+            </div>
+            <div class="summary-stat">
+              <span>Úspěšnost</span>
+              <strong id="summary-accuracy">0 %</strong>
+            </div>
+            <div class="summary-stat">
+              <span>Použité nápovědy</span>
+              <strong id="summary-hints">0</strong>
+            </div>
+          </div>
+
+          <div id="summary-mistakes-wrap" class="summary-mistakes hidden">
+            <h3>Přehled chyb k zopakování</h3>
+            <ul id="summary-mistakes-list" class="mistakes-list"></ul>
+          </div>
+
+          <div class="summary-actions">
+            <button id="summary-primary-btn" class="btn btn-primary" type="button">Další lekce ▶</button>
+            <button id="summary-retry-btn" class="btn btn-secondary" type="button">Procvičit znovu</button>
+            <button id="summary-menu-btn" class="btn btn-ghost" type="button">Zpět do přehledu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: LABORATOŘ & TAHÁK -->
+      <section id="view-lab" class="view" aria-labelledby="lab-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="lab-heading">Interaktivní laboratoř &amp; Tahák</h2>
+            <p class="muted">Klikej na jednotlivé bity nebo piš do libovolné soustavy a sleduj, jak se číslo seskupuje.</p>
+          </div>
+          <div class="lab-toolbar">
+            <button id="lab-minus-btn" class="btn btn-secondary btn-sm" type="button">−1</button>
+            <button id="lab-plus-btn" class="btn btn-secondary btn-sm" type="button">+1</button>
+            <button id="lab-random-btn" class="btn btn-secondary btn-sm" type="button">🎲 Náhodné</button>
+            <button id="lab-zero-btn" class="btn btn-ghost btn-sm" type="button">Vynulovat</button>
+          </div>
+        </div>
+
+        <div class="panel lab-bits-panel">
+          <div class="panel-header-inline">
+            <h3>8bitový registr (1 bajt = 0 až 255)</h3>
+            <span class="muted small">Kliknutím přepínej bity 0 / 1</span>
+          </div>
+          <div id="lab-bit-switches" class="bit-switches"></div>
+          <div id="lab-active-sum" class="lab-active-sum">0</div>
+        </div>
+
+        <div class="lab-inputs-grid">
+          <div class="lab-base-card base-border-bin">
+            <label for="lab-input-2"><span class="base-pill base-bin">BIN (2)</span> Dvojková</label>
+            <input id="lab-input-2" data-base="2" type="text" spellcheck="false" value="00000000">
+          </div>
+          <div class="lab-base-card base-border-oct">
+            <label for="lab-input-8"><span class="base-pill base-oct">OCT (8)</span> Osmičková</label>
+            <input id="lab-input-8" data-base="8" type="text" spellcheck="false" value="0">
+          </div>
+          <div class="lab-base-card base-border-dec">
+            <label for="lab-input-10"><span class="base-pill base-dec">DEC (10)</span> Desítková</label>
+            <input id="lab-input-10" data-base="10" type="text" spellcheck="false" value="0">
+          </div>
+          <div class="lab-base-card base-border-hex">
+            <label for="lab-input-16"><span class="base-pill base-hex">HEX (16)</span> Šestnáctková</label>
+            <input id="lab-input-16" data-base="16" type="text" spellcheck="false" value="0">
+          </div>
+        </div>
+
+        <div class="lab-visualizers-grid">
+          <div class="panel">
+            <h3>Seskupování pro OCT (po 3 bitech zprava)</h3>
+            <div id="lab-oct-groups" class="group-visual-row"></div>
+          </div>
+          <div class="panel">
+            <h3>Seskupování pro HEX (po 4 bitech zprava)</h3>
+            <div id="lab-hex-groups" class="group-visual-row"></div>
+          </div>
+        </div>
+
+        <div class="cheat-sheet-grid">
+          <div class="panel">
+            <h3>Rychlý tahák: 0 až 15</h3>
+            <table class="ref-table">
+              <thead>
+                <tr>
+                  <th>DEC</th>
+                  <th>BIN (4 bity)</th>
+                  <th>OCT</th>
+                  <th>HEX</th>
+                </tr>
+              </thead>
+              <tbody id="ref-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="panel rules-panel">
+            <h3>Jak převádět z hlavy</h3>
+            <div class="rule-card">
+              <h4>BIN ↔ DEC (Váhy mocnin dvojky)</h4>
+              <p>Pozice zprava mají hodnoty <code>1, 2, 4, 8, 16, 32, 64, 128</code>. Jednička znamená „přičti tuto hodnotu“.</p>
+            </div>
+            <div class="rule-card">
+              <h4>BIN ↔ OCT (Trojice bitů)</h4>
+              <p>Osmičková cifra odpovídá přesně <strong>3 bitům</strong> (váhy 4-2-1). Např. <code>101 110₂</code> → <code>56₈</code>.</p>
+            </div>
+            <div class="rule-card">
+              <h4>BIN ↔ HEX (Čtveřice bitů / Nibble)</h4>
+              <p>Hexa cifra odpovídá přesně <strong>4 bitům</strong> (váhy 8-4-2-1). Hodnoty 10–15 se píší jako <code>A–F</code>.</p>
+            </div>
+            <div class="rule-card">
+              <h4>OCT ↔ HEX (Přes dvojkovou!)</h4>
+              <p>Nikdy nepřeváděj přes desítkovou. Rozepiš číslo do binární soustavy a jen změň velikost skupinek (3 ↔ 4 bity).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
