@@ -4,8 +4,6 @@
 
 Jednoduchá webová výuková aplikace pro procvičování a pochopení převodů mezi číselnými soustavami — **dvojkovou (BIN)**, **osmičkovou (OCT)**, **desítkovou (DEC)** a **šestnáctkovou (HEX)**.
 
-Běží čistě v prohlížeči bez jakýchkoli externích závislostí nebo nutnosti instalace.
-
 ## Hlavní funkce
 
 - **8 postupných lekcí** — od 4bitových převodů `BIN → DEC` přes seskupování bitů (`BIN ↔ OCT`, `BIN ↔ HEX`) až po přímé převody `OCT ↔ HEX` a závěrečný mix všech soustav. Postup a odemčené lekce se ukládají do `localStorage`.
