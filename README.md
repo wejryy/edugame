@@ -40,6 +40,6 @@ Jednoduchá webová výuková aplikace pro procvičování a pochopení převod�
 
 ## Použité technologie
 
-- **HTML5**
-- **CSS3** (responzivní grid/flexbox layout bez externích frameworků)
-- **Vanilla JavaScript (ES6)** (klasické skripty kompatibilní i s otevřením přes `file://`)
+- **HTML**
+- **CSS**
+- **JS**
