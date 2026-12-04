@@ -8,7 +8,7 @@ Jednoduchá webová výuková aplikace pro procvičování a pochopení převod�
 
 - **8 postupných lekcí** — od 4bitových převodů `BIN → DEC` přes seskupování bitů (`BIN ↔ OCT`, `BIN ↔ HEX`) až po přímé převody `OCT ↔ HEX` a závěrečný mix všech soustav. Postup a odemčené lekce se ukládají do `localStorage`.
 - **Volné procvičování** — tři úrovně (*Začátečník*, *Pokročilý*, *Mistr*)
-- **Slovní postup u každé úlohy** — přímo pod zadáním je srozumitelný návod krok za krokem, jak daný typ převodu spočítat (s možností sbalit si ho a zkoušet z hlavy).
+- **Postup ke každé úloze** — přímo pod zadáním je srozumitelný návod krok za krokem, jak daný typ převodu spočítat (s možností sbalit si ho a zkoušet z hlavy).
 - **Nápověda k číslu & vysvětlení výsledku** — tlačítko **Nápověda k číslu** (nebo klávesa `H`) ukáže rozklad pro konkrétní zadané číslo; po ověření odpovědi se vždy zobrazí postup výpočtu i případný přehled chyb na konci kola.
 - **Dynamická virtuální klávesnice** — nabízí pouze znaky platné pro cílovou soustavu (např. `0–1` pro BIN, `0–7` pro OCT, `0–9` a `A–F` pro HEX).
 - **Laboratoř & Tahák** — interaktivní 8bitový registr (`128` až `1`), živá obousměrná konverze mezi všemi čtyřmi soustavami, vizualizace seskupování po 3 bitech (OCT) a 4 bitech (HEX) a přehledová tabulka `0–15`.
