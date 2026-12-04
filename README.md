@@ -32,7 +32,7 @@ Jednoduchá webová výuková aplikace pro procvičování a pochopení převod�
 ```text
 .
 ├── index.html   # Struktura aplikace (Lekce, Procvičování, Laboratoř & Tahák)
-├── styles.css   # Minimalistický tmavý vzhled (černá, 50% šedá, bílá)
+├── styles.css   # Minimalistický tmavý vzhled (černá, šedá, bílá)
 ├── logic.js     # Logika převodů, generování úloh, slovní postupy, nápovědy a validace
 ├── app.js       # Uživatelské rozhraní, stav aplikace a ukládání do localStorage
 └── README.md    # Dokumentace projektu
